@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Local-first dashboard, REST API, CLI (ztectl), and 33-tool MCP server for monitoring and safely managing ZTE F6600P and F670L routers."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>ZTE Router Hub: Documentation</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("zte-docs-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <img src="favicon.svg" alt="ZTE Router Hub icon" />
+          <span>ZTE Router Hub</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quickstart">Quick Start</a>
+          <a href="#reference">Reference</a>
+          <a href="#safety">Safety</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Toggle color theme">
+            Light Mode
+          </button>
+          <a
+            class="btn btn-sm btn-primary"
+            href="https://github.com/GetDuvy/zte-router-hub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" style="border-top: none;">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Local-First · F6600P ONT + F670L AP</span>
+            <h1>Unified control plane for ZTE GPON routers.</h1>
+            <p class="hero-sub">
+              Monitor GPON optical telemetry, deduplicate devices across ONT + AP hops, analyze
+              Wi-Fi spectrum, and run guarded configuration writes through a React dashboard,
+              <code>ztectl</code> CLI, REST API, and 33-tool MCP server.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#quickstart">Get Started in Mock Mode</a>
+              <a
+                class="btn"
+                href="https://github.com/GetDuvy/zte-router-hub/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read Full README
+              </a>
+            </div>
+            <div class="stat-pills">
+              <span class="pill"><strong>8</strong> Dashboard Views</span>
+              <span class="pill"><strong>33</strong> MCP Tools</span>
+              <span class="pill"><strong>Zero</strong> Plaintext Secrets</span>
+              <span class="pill"><strong>Mock Mode</strong> No Hardware Needed</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-title">
+              <span>Run Instantly Without Hardware</span>
+              <span class="tag">ZTE_MOCK=true</span>
+            </div>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button" data-copy="hero-mock">Copy</button>
+              <pre id="hero-mock">git clone https://github.com/GetDuvy/zte-router-hub.git
+cd zte-router-hub
+cd backend &amp;&amp; uv sync
+cd ../frontend &amp;&amp; npm install &amp;&amp; npm run build
+cd .. &amp;&amp; ./scripts/start.sh --mock</pre>
+            </div>
+            <p style="margin: 0.75rem 0 0; font-size: 0.86rem; color: var(--text-muted);">
+              On Windows PowerShell, use <code>.\scripts\start.ps1 -Mock</code> and open
+              <code>http://127.0.0.1:8000</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-head">
+            <h2>8-View Operational Dashboard</h2>
+            <p>
+              Built for real multi-router home labs where stock ZTE web portals only allow one active
+              admin session at a time.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card">
+              <span class="card-badge">View 1</span>
+              <h3>Overview &amp; Optical Telemetry</h3>
+              <p>
+                GPON Rx/Tx dBm power gauges, OLT registration state, CPU/RAM radials, 60-sample
+                throughput sparklines, and fleet health audits.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 2</span>
+              <h3>Interactive Network Topology</h3>
+              <p>
+                Live Fiber WAN → Primary ONT → Secondary AP → Client SVG graph showing link rates,
+                bands, and wired/wireless hops.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 3</span>
+              <h3>Connected Devices &amp; Trust</h3>
+              <p>
+                Cross-router MAC deduplication, IEEE OUI vendor lookup, unknown-device trust
+                workflow, nicknames, and one-click MAC blocking.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 4</span>
+              <h3>Wi-Fi Radios, QR &amp; Guest Wi-Fi</h3>
+              <p>
+                Band steering, 2.4/5 GHz channel width controls, scannable Wi-Fi QR codes, and
+                auto-expiring Guest Wi-Fi timers (1h–8h).
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 5</span>
+              <h3>Wi-Fi Analyzer &amp; Channel Planner</h3>
+              <p>
+                Spectrum overlap chart, RSSI timeline, BSSID ownership tagging, and multi-router
+                non-overlapping channel recommendations.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 6</span>
+              <h3>Network, DHCP &amp; Automation</h3>
+              <p>
+                DHCP pools, static leases, port forwards, DMZ, DNS, parental controls, traffic-gated
+                Smart Idle Reboots, and weekly backups.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 7</span>
+              <h3>Audit Log &amp; Snapshot Diffs</h3>
+              <p>
+                Secret-redacted append-only JSONL audit log with pre-write module snapshots and
+                unified before/after diff inspection.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-badge">View 8</span>
+              <h3>Settings, Keyring &amp; MCP</h3>
+              <p>
+                Non-secret router configuration, OS keyring credential setup, Polling Pause handoff,
+                and ready-to-copy MCP client configs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <div class="container">
+          <div class="section-head">
+            <h2>Architecture &amp; Core Guarantees</h2>
+            <p>
+              Every interface (React UI, FastAPI REST API, Typer CLI, and FastMCP server) shares
+              the same per-router lock so polling and AI tools never lock out your router.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <div class="card">
+              <h3>Control Plane Topology</h3>
+              <pre style="margin-top: 0.65rem;">Browser UI (React) | ztectl CLI | AI Agent (MCP)
+             |            |            |
+             v            v            v
+    FastAPI (127.0.0.1:8000) + /mcp HTTP Mount
+     - 10s Poller &amp; 60-sample Throughput Ring
+     - Cross-Router MAC Deduplication Merger
+     - Keyring Vault + Fernet + Audit JSONL
+             |                        |
+      asyncio.Lock             asyncio.Lock
+             v                        v
+   Router 1: F6600P ONT     Router 2: F670L AP
+    http://192.168.1.1       http://192.168.1.2</pre>
+            </div>
+
+            <div class="cards-grid" style="grid-template-columns: 1fr;">
+              <div class="card">
+                <h3>Single-Session Serialization &amp; Anti-Lockout</h3>
+                <p>
+                  Dedicated per-router <code>asyncio.Lock</code>, automatic idle logout, instant
+                  <strong>Pause Polling</strong> handoff, and an anti-lockout circuit breaker on
+                  <code>lockingTime &gt; 0</code> or <code>SESSION_CONFLICT</code>.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Cross-Router MAC Deduplication</h3>
+                <p>
+                  Merges Router 2 Wi-Fi telemetry (RSSI, SSID, link rate) with Router 1 DHCP leases
+                  (IP, hostname, expiry) by normalized MAC address.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Zero Plaintext Secrets on Disk</h3>
+                <p>
+                  Passwords live in <code>ZTE_PASSWORD_*</code> env vars, OS Keyring
+                  (<code>zte-router-hub</code>), or Fernet-encrypted <code>data/secrets.enc</code>.
+                  Audit logs and snapshots auto-redact credentials.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart">
+        <div class="container">
+          <div class="section-head">
+            <h2>Quick Start &amp; MCP Setup</h2>
+            <p>
+              Requires Python 3.11–3.13, <code>uv</code>, and Node.js 20+. Switch between platform
+              commands below.
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Quick Start tabs">
+            <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab-group="qs" data-tab="qs-win">
+              Windows (PowerShell)
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="qs" data-tab="qs-unix">
+              macOS / Linux (Bash)
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="qs" data-tab="qs-live">
+              Live Router Setup
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="qs" data-tab="qs-mcp">
+              MCP Client Config
+            </button>
+          </div>
+
+          <div id="qs-win" class="tab-panel active" data-tab-group="qs">
+            <div class="card">
+              <h3>1. Install &amp; Launch Mock Mode (Windows)</h3>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button" data-copy="code-qs-win">Copy</button>
+                <pre id="code-qs-win">cd backend
+uv sync
+cd ..\frontend
+npm install
+npm run build
+cd ..
+.\scripts\start.ps1 -Mock</pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="qs-unix" class="tab-panel" data-tab-group="qs">
+            <div class="card">
+              <h3>1. Install &amp; Launch Mock Mode (macOS / Linux)</h3>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button" data-copy="code-qs-unix">Copy</button>
+                <pre id="code-qs-unix">cd backend &amp;&amp; uv sync
+cd ../frontend &amp;&amp; npm install &amp;&amp; npm run build
+cd ..
+chmod +x scripts/start.sh
+./scripts/start.sh --mock</pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="qs-live" class="tab-panel" data-tab-group="qs">
+            <div class="card">
+              <h3>Connect Real ZTE F6600P / F670L Routers</h3>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button" data-copy="code-qs-live">Copy</button>
+                <pre id="code-qs-live">mkdir -p data
+cp config.example.yaml data/config.yaml
+
+# Run read-only tag probe once per router
+cd backend
+ZTE_PASSWORD_ROUTER_1="your-router-password" uv run python discover_tags.py \
+  --router-id router-1 --url http://192.168.1.1 --username admin --password-env ZTE_PASSWORD_ROUTER_1
+
+# Store passwords in OS Keyring (no plaintext on disk)
+uv run ztectl auth set router-1
+uv run ztectl auth set router-2
+
+# Start live hub
+cd .. &amp;&amp; ./scripts/start.sh</pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="qs-mcp" class="tab-panel" data-tab-group="qs">
+            <div class="cards-grid">
+              <div class="card">
+                <h3>Streamable HTTP (Recommended)</h3>
+                <div class="code-wrap">
+                  <button class="copy-btn" type="button" data-copy="code-mcp-http">Copy</button>
+                  <pre id="code-mcp-http">{
+  "mcpServers": {
+    "zte-router-hub": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}</pre>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Local Stdio Proxy</h3>
+                <div class="code-wrap">
+                  <button class="copy-btn" type="button" data-copy="code-mcp-stdio">Copy</button>
+                  <pre id="code-mcp-stdio">{
+  "mcpServers": {
+    "zte-router-hub": {
+      "command": "uv",
+      "args": [
+        "run", "--directory", "/path/to/zte-router-hub/backend",
+        "python", "mcp_server.py", "--mock"
+      ]
+    }
+  }
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reference">
+        <div class="container">
+          <div class="section-head">
+            <h2>MCP Tools, CLI &amp; REST API Reference</h2>
+            <p>
+              Filter across all 33 MCP tools, <code>ztectl</code> subcommands, and
+              <code>/api/v1</code> endpoints.
+            </p>
+          </div>
+
+          <div class="table-controls">
+            <div class="tabs" style="margin-bottom: 0;" role="tablist" aria-label="Reference tabs">
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab-group="ref" data-tab="ref-mcp">
+                MCP Tools (33)
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="ref" data-tab="ref-cli">
+                CLI (ztectl)
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="ref" data-tab="ref-api">
+                REST API v1
+              </button>
+            </div>
+            <input
+              id="ref-filter"
+              class="search-input"
+              type="search"
+              placeholder="Filter tools, commands, or routes..."
+              aria-label="Filter reference table"
+            />
+          </div>
+
+          <div id="ref-mcp" class="tab-panel active" data-tab-group="ref">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tool</th>
+                    <th>Category</th>
+                    <th>Guardrail</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>list_routers</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>List configured routers and online/session status</td></tr>
+                  <tr><td><code>get_router_status</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Get detailed router telemetry (supports <code>fresh=True</code>)</td></tr>
+                  <tr><td><code>list_connected_devices</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>List cross-router MAC-deduplicated clients</td></tr>
+                  <tr><td><code>get_wifi_config</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Inspect radios, channels, SSIDs, and band steering</td></tr>
+                  <tr><td><code>scan_wifi_environment</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Scan neighbor BSSIDs and spectral overlap</td></tr>
+                  <tr><td><code>recommend_best_wifi_channels</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Compute optimal 2.4/5 GHz channels across routers</td></tr>
+                  <tr><td><code>get_dhcp_leases</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Inspect DHCP pool and active/static leases</td></tr>
+                  <tr><td><code>get_pon_metrics</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Inspect GPON Rx/Tx optical power, temperature, voltage</td></tr>
+                  <tr><td><code>get_audit_log</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Query secret-redacted <code>audit.jsonl</code></td></tr>
+                  <tr><td><code>audit_network_health</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Run fleet health audit score &amp; findings</td></tr>
+                  <tr><td><code>get_network_topology</code></td><td>Telemetry</td><td><span class="tag">Read</span></td><td>Fetch Fiber WAN → ONT → AP → Client graph</td></tr>
+                  <tr><td><code>pause_polling</code> / <code>resume_polling</code></td><td>Session</td><td><span class="tag">Session</span></td><td>Release router session for stock web UI or resume polling</td></tr>
+                  <tr><td><code>classify_wifi_bssid</code></td><td>Inventory</td><td><span class="tag">Registry</span></td><td>Label BSSID as router, repeater, neighbor, or ignored</td></tr>
+                  <tr><td><code>list_unknown_devices</code> / <code>trust_device</code></td><td>Inventory</td><td><span class="tag">Registry</span></td><td>Review untrusted MACs and mark known devices trusted</td></tr>
+                  <tr><td><code>update_wifi_config</code></td><td>Router Write</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Modify band steering, radio channel/width, or SSID</td></tr>
+                  <tr><td><code>block_device</code> / <code>unblock_device</code></td><td>Router Write</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Add or remove MAC filter block across routers</td></tr>
+                  <tr><td><code>set_static_lease</code> / <code>update_dhcp_config</code></td><td>Router Write</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Manage DHCP static reservations, pool range, and DNS</td></tr>
+                  <tr><td><code>set_port_forward</code></td><td>Router Write</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Add or remove NAT port forwarding rules</td></tr>
+                  <tr><td><code>reboot_router</code> / <code>backup_config</code></td><td>Router Write</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Reboot router(s) or capture <code>config.bin</code> backup</td></tr>
+                  <tr><td><code>enable_guest_wifi</code> / <code>disable_guest_wifi</code> / <code>list_guest_wifi_timers</code></td><td>Automation</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Manage timed Guest Wi-Fi with automatic expiry</td></tr>
+                  <tr><td><code>schedule_idle_reboot</code> / <code>list_idle_reboots</code> / <code>cancel_idle_reboot</code></td><td>Automation</td><td><span class="tag tag-warn">dry_run=True</span></td><td>Traffic-gated Smart Idle Reboot jobs</td></tr>
+                  <tr><td><code>list_backups</code> / <code>get_automation_config</code> / <code>update_automation_config</code></td><td>Automation</td><td><span class="tag">Config</span></td><td>Inspect stored backups and webhook/weekly schedule</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="ref-cli" class="tab-panel" data-tab-group="ref">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>status</code> / <code>routers</code> / <code>pon</code></td><td>Inspect hub health, router telemetry, and GPON optics</td><td><code>uv run ztectl --mock --json pon router-1</code></td></tr>
+                  <tr><td><code>devices</code> / <code>unknown-devices</code> / <code>trust</code></td><td>List deduplicated devices and manage trust status</td><td><code>uv run ztectl --mock --json devices</code></td></tr>
+                  <tr><td><code>wifi</code> / <code>wifi-scan</code> / <code>wifi-recommend</code> / <code>wifi-classify</code></td><td>Inspect Wi-Fi, scan spectrum, recommend channels</td><td><code>uv run ztectl --mock --json wifi-recommend</code></td></tr>
+                  <tr><td><code>dhcp</code> / <code>topology</code> / <code>audit</code> / <code>audit-log</code></td><td>Inspect DHCP, topology, health audit, and JSONL logs</td><td><code>uv run ztectl --mock --json audit</code></td></tr>
+                  <tr><td><code>polling pause</code> / <code>polling resume</code></td><td>Hand off single web session cleanly</td><td><code>uv run ztectl polling pause</code></td></tr>
+                  <tr><td><code>auth set &lt;router_id&gt;</code></td><td>Save router password to OS Keyring without echo</td><td><code>uv run ztectl auth set router-1</code></td></tr>
+                  <tr><td><code>wifi-set</code> / <code>guest-wifi</code></td><td>Guarded Wi-Fi &amp; timed Guest Wi-Fi mutations</td><td><code>uv run ztectl --mock --dry-run guest-wifi router-1 --duration 2h</code></td></tr>
+                  <tr><td><code>block</code> / <code>unblock</code></td><td>Guarded cross-router MAC filter controls</td><td><code>uv run ztectl --mock --dry-run block AA:BB:CC:DD:EE:01</code></td></tr>
+                  <tr><td><code>static-lease</code> / <code>dhcp-set</code> / <code>port-forward</code> / <code>dmz</code> / <code>dns</code></td><td>Guarded LAN, NAT, and DNS updates</td><td><code>uv run ztectl --mock --dry-run dns router-1 --server 1.1.1.1</code></td></tr>
+                  <tr><td><code>reboot</code> / <code>reboot-idle</code> / <code>backup</code> / <code>backups</code> / <code>serve</code></td><td>Guarded reboots, config backups, and server launch</td><td><code>uv run ztectl --mock --confirm backup router-1</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="ref-api" class="tab-panel" data-tab-group="ref">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Group</th>
+                    <th>Endpoints</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Health &amp; Topology</td><td><code>GET /api/v1/health</code>, <code>/health/audit</code>, <code>/topology</code></td><td>Read-only fleet metrics and graph</td></tr>
+                  <tr><td>Routers &amp; Polling</td><td><code>GET /routers</code>, <code>/routers/{id}/status</code>, <code>/pon</code>, <code>POST /polling/pause|resume</code></td><td><code>?fresh=true</code> bypasses cache</td></tr>
+                  <tr><td>Devices</td><td><code>GET /devices</code>, <code>/devices/unknown</code>, <code>POST /trust</code>, <code>PUT /metadata</code>, <code>POST /block|unblock</code></td><td>Cross-router MAC deduplication</td></tr>
+                  <tr><td>Wi-Fi &amp; Analyzer</td><td><code>GET /routers/{id}/wifi</code>, <code>/qr</code>, <code>PATCH /wifi</code>, <code>POST/DELETE /wifi/guest</code>, <code>GET /wifi/scan</code>, <code>/channel-recommendations</code></td><td>Host scan uses Windows <code>wlanapi</code>/<code>netsh</code> or mock</td></tr>
+                  <tr><td>Network &amp; NAT</td><td><code>/dhcp</code>, <code>/dhcp/static</code>, <code>/port-forwards</code>, <code>/dmz</code>, <code>/dns</code>, <code>/parental-controls</code>, <code>/wan</code></td><td>Writes require <code>confirm=true</code> or <code>dry_run=true</code></td></tr>
+                  <tr><td>Backups &amp; Audit</td><td><code>POST /routers/{id}/backup</code>, <code>GET /backups</code>, <code>/audit</code>, <code>/snapshots</code>, <code>/snapshots/{id}/diff</code></td><td>Secrets redacted before persistence</td></tr>
+                  <tr><td>Danger Zone</td><td><code>POST /api/v1/routers/{id}/danger-zone/{module}</code></td><td><span class="tag tag-danger">403 Locked</span> unless unlocked in YAML</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="safety">
+        <div class="container">
+          <div class="section-head">
+            <h2>Phase 1–3 Safety Model</h2>
+            <p>
+              Designed so AI agents, scripts, and operators can preview every mutation before
+              applying changes to live network hardware.
+            </p>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Scope</th>
+                  <th>Enforced Guardrails</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag">Phase 1</span> Read &amp; Session</td>
+                  <td>Telemetry, GPON optics, Wi-Fi QR, DHCP/WAN inspection, MAC dedup, trust registry, polling pause</td>
+                  <td>Zero router-mutating writes; <code>defusedxml</code> parsing; redacted <code>audit.jsonl</code></td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-warn">Phase 2 &amp; 3</span> Guarded Writes</td>
+                  <td>Wi-Fi, Guest Wi-Fi timers, MAC block/unblock, DHCP, NAT, DMZ, DNS, parental controls, reboot, backup</td>
+                  <td>Requires <code>dry_run=true</code> or <code>confirm=true</code> (else <code>400 CONFIRMATION_REQUIRED</code>) + pre-write snapshot + <code>X-ZTE-Actor</code></td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-danger">Danger Zone</span> Locked</td>
+                  <td><code>wan</code>, <code>gpon</code>, <code>ploam</code>, <code>vlan</code>, <code>tr069</code> mutations</td>
+                  <td>Blocked with <code>403 DANGER_ZONE_BLOCKED</code> unless manually unlocked in <code>data/config.yaml</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>ZTE Router Hub · Released under the MIT License</div>
+        <div class="footer-links">
+          <a href="https://github.com/GetDuvy/zte-router-hub" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a href="https://github.com/GetDuvy/zte-router-hub/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">Architecture</a>
+          <a href="https://github.com/GetDuvy/zte-router-hub/blob/main/docs/configuration.md" target="_blank" rel="noopener noreferrer">Configuration</a>
+          <a href="https://github.com/GetDuvy/zte-router-hub/blob/main/docs/api-cli-mcp.md" target="_blank" rel="noopener noreferrer">API / CLI / MCP</a>
+          <a href="https://github.com/GetDuvy/zte-router-hub/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById("theme-toggle");
+
+        function syncToggleLabel() {
+          var isLight = root.dataset.theme === "light";
+          toggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+        }
+        syncToggleLabel();
+
+        toggle.addEventListener("click", function () {
+          var next = root.dataset.theme === "light" ? "dark" : "light";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("zte-docs-theme", next);
+          } catch (e) {}
+          syncToggleLabel();
+        });
+
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var group = btn.getAttribute("data-tab-group");
+            var target = btn.getAttribute("data-tab");
+            document
+              .querySelectorAll('.tab-btn[data-tab-group="' + group + '"]')
+              .forEach(function (b) {
+                b.setAttribute("aria-selected", b === btn ? "true" : "false");
+              });
+            document
+              .querySelectorAll('.tab-panel[data-tab-group="' + group + '"]')
+              .forEach(function (p) {
+                p.classList.toggle("active", p.id === target);
+              });
+            if (group === "ref") applyFilter();
+          });
+        });
+
+        document.querySelectorAll(".copy-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var targetId = btn.getAttribute("data-copy");
+            var el = document.getElementById(targetId);
+            if (!el || !navigator.clipboard) return;
+            navigator.clipboard.writeText(el.textContent || "").then(function () {
+              var old = btn.textContent;
+              btn.textContent = "Copied";
+              setTimeout(function () {
+                btn.textContent = old;
+              }, 1400);
+            });
+          });
+        });
+
+        var filterInput = document.getElementById("ref-filter");
+        function applyFilter() {
+          var q = (filterInput.value || "").trim().toLowerCase();
+          document
+            .querySelectorAll('.tab-panel[data-tab-group="ref"] tbody tr')
+            .forEach(function (row) {
+              var text = (row.textContent || "").toLowerCase();
+              row.style.display = !q || text.indexOf(q) !== -1 ? "" : "none";
+            });
+        }
+        filterInput.addEventListener("input", applyFilter);
+      })();
+    </script>
+  </body>
+</html>
