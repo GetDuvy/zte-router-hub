@@ -37,3 +37,7 @@ Thumbs.db
 # TypeScript incremental build info
 *.tsbuildinfo
 frontend/tsconfig.tsbuildinfo
+
+# Graphify local knowledge graph outputs (never sync to GitHub)
+graphify-out/
+.graphify_*
