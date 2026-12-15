@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ajax_response_xml_root>
+  <IF_ERRORPARAM>SUCC</IF_ERRORPARAM>
+  <IF_ERRORTYPE>SUCC</IF_ERRORTYPE>
+  <IF_ERRORSTR>SUCC</IF_ERRORSTR>
+  <IF_ERRORID>0</IF_ERRORID>
+  <OBJ_PON_OPTICAL_ID>
+    <Instance>
+      <ParaName>RxPower</ParaName>
+      <ParaValue>-18.42</ParaValue>
+      <ParaName>TxPower</ParaName>
+      <ParaValue>2.15</ParaValue>
+      <ParaName>Temperature</ParaName>
+      <ParaValue>42.5</ParaValue>
+      <ParaName>Voltage</ParaName>
+      <ParaValue>3.28</ParaValue>
+      <ParaName>BiasCurrent</ParaName>
+      <ParaValue>11.4</ParaValue>
+      <ParaName>OnuState</ParaName>
+      <ParaValue>O5 (Operation)</ParaValue>
+    </Instance>
+  </OBJ_PON_OPTICAL_ID>
+</ajax_response_xml_root>

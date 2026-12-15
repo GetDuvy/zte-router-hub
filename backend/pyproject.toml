@@ -1,0 +1,41 @@
+[project]
+name = "zte-router-hub"
+version = "0.1.0"
+description = "Local-first monitoring and management hub for ZTE F6600P and F670L routers"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "cryptography>=43.0.0",
+    "defusedxml>=0.7.1",
+    "fastapi>=0.115.0",
+    "fastmcp>=2.0.0",
+    "httpx>=0.27.0",
+    "keyring>=25.0.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.5.0",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.0",
+    "typer>=0.12.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.scripts]
+ztectl = "app.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "respx>=0.21.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"

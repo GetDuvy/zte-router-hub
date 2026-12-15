@@ -1,0 +1,39 @@
+# Environment and local runtime state
+.env
+.env.*
+!.env.example
+/data/
+
+# Python virtual environments and caches
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Frontend dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Editor / IDE / local hook files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.impeccable/
+
+# Local runtime databases & encrypted secrets (defense-in-depth outside data/)
+*.db
+*.db-shm
+*.db-wal
+*.enc
+.secret.key
+
+# TypeScript incremental build info
+*.tsbuildinfo
+frontend/tsconfig.tsbuildinfo

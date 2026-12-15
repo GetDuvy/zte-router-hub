@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ajax_response_xml_root>
+  <IF_ERRORPARAM>SUCC</IF_ERRORPARAM>
+  <IF_ERRORTYPE>SUCC</IF_ERRORTYPE>
+  <IF_ERRORSTR>SUCC</IF_ERRORSTR>
+  <IF_ERRORID>0</IF_ERRORID>
+  <OBJ_MAC_FILTER_ID>
+    <Instance>
+      <ParaName>MACAddress</ParaName>
+      <ParaValue>AA:BB:CC:DD:EE:99</ParaValue>
+      <ParaName>Description</ParaName>
+      <ParaValue>Blocked Demo Device</ParaValue>
+    </Instance>
+  </OBJ_MAC_FILTER_ID>
+</ajax_response_xml_root>

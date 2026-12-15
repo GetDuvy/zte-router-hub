@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ajax_response_xml_root>
+  <IF_ERRORPARAM>SUCC</IF_ERRORPARAM>
+  <IF_ERRORTYPE>SUCC</IF_ERRORTYPE>
+  <IF_ERRORSTR>SUCC</IF_ERRORSTR>
+  <IF_ERRORID>0</IF_ERRORID>
+  <OBJ_DEVINFO_ID>
+    <Instance>
+      <ParaName>ModelName</ParaName>
+      <ParaValue>F670L</ParaValue>
+      <ParaName>SoftwareVer</ParaName>
+      <ParaValue>V1.0.10P2N1</ParaValue>
+      <ParaName>HardwareVer</ParaName>
+      <ParaValue>V1.0</ParaValue>
+      <ParaName>SerialNumber</ParaName>
+      <ParaValue>ZTEGDEMO0002</ParaValue>
+      <ParaName>PowerOnTime</ParaName>
+      <ParaValue>432100</ParaValue>
+    </Instance>
+  </OBJ_DEVINFO_ID>
+  <OBJ_CPUMEM_ID>
+    <Instance>
+      <ParaName>CpuUsage</ParaName>
+      <ParaValue>12.0</ParaValue>
+      <ParaName>MemUsage</ParaName>
+      <ParaValue>38.5</ParaValue>
+    </Instance>
+  </OBJ_CPUMEM_ID>
+  <OBJ_WAN_STATUS_ID>
+    <Instance>
+      <ParaName>ExternalIPAddress</ParaName>
+      <ParaValue></ParaValue>
+      <ParaName>ConnStatus</ParaName>
+      <ParaValue>Bridge/AP</ParaValue>
+      <ParaName>BytesReceived</ParaName>
+      <ParaValue>6120400000</ParaValue>
+      <ParaName>BytesSent</ParaName>
+      <ParaValue>1580200000</ParaValue>
+    </Instance>
+  </OBJ_WAN_STATUS_ID>
+  <OBJ_DHCP4S_ID>
+    <Instance>
+      <ParaName>Enable</ParaName>
+      <ParaValue>0</ParaValue>
+    </Instance>
+  </OBJ_DHCP4S_ID>
+</ajax_response_xml_root>

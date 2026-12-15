@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ajax_response_xml_root>
+  <IF_ERRORPARAM>SUCC</IF_ERRORPARAM>
+  <IF_ERRORTYPE>SUCC</IF_ERRORTYPE>
+  <IF_ERRORSTR>SUCC</IF_ERRORSTR>
+  <IF_ERRORID>0</IF_ERRORID>
+  <OBJ_WAN_INTERNET_ID>
+    <Instance>
+      <ParaName>ConnectionType</ParaName>
+      <ParaValue>Bridge</ParaValue>
+      <ParaName>ExternalIPAddress</ParaName>
+      <ParaValue></ParaValue>
+      <ParaName>DefaultGateway</ParaName>
+      <ParaValue>192.168.1.1</ParaValue>
+      <ParaName>VlanId</ParaName>
+      <ParaValue></ParaValue>
+      <ParaName>DnsServers</ParaName>
+      <ParaValue>192.168.1.1</ParaValue>
+      <ParaName>Tr069Enable</ParaName>
+      <ParaValue>0</ParaValue>
+    </Instance>
+  </OBJ_WAN_INTERNET_ID>
+</ajax_response_xml_root>

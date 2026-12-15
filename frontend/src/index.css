@@ -1,0 +1,486 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Mint Horizon Design System — ZTE Router Hub
+   Palette Stops:
+     #04140F — Deep Obsidian Forest
+     #0B3D2E — Deep Pine Emerald
+     #2DD4A3 — Luminous Mint
+     #E6FFF7 — Ice Mint Mist
+   ========================================================================== */
+
+:root {
+  color-scheme: dark light;
+  --in-oklab: ;
+
+  /* Raw stops */
+  --mh-obsidian: #04140f;
+  --mh-pine: #0b3d2e;
+  --mh-mint: #2dd4a3;
+  --mh-mint-soft: #86efd2;
+  --mh-mist: #e6fff7;
+
+  /* Dark mode defaults (explicitly resolved via light-dark + data-theme fallback) */
+  --bg-canvas: light-dark(#e6fff7, #04140f);
+  --bg-shell: light-dark(#d7faee, #051912);
+  --bg-surface: light-dark(#ffffff, #072219);
+  --bg-surface-elevated: light-dark(#f2fffb, #0b3d2e);
+  --bg-surface-subtle: light-dark(#dcf9ef, #061c15);
+  --bg-tab: light-dark(#cefaec, #092c21);
+
+  --text-primary: light-dark(#04140f, #e6fff7);
+  --text-secondary: light-dark(#0b3d2e, #b2ebd8);
+  --text-muted: light-dark(#1a5643, #7fcbb3);
+
+  /* Interactive mint: >= 4.5:1 AA contrast in both themes */
+  --accent-primary: light-dark(#09634a, #2dd4a3);
+  --accent-primary-hover: light-dark(#074f3b, #45dfb1);
+  --accent-primary-ink: light-dark(#ffffff, #04140f);
+  --accent-text: light-dark(#09634a, #2dd4a3);
+  --accent-soft-bg: light-dark(rgba(11, 122, 91, 0.11), rgba(45, 212, 163, 0.13));
+  --accent-soft-border: light-dark(rgba(9, 99, 74, 0.28), rgba(45, 212, 163, 0.28));
+
+  --border-hairline: light-dark(rgba(11, 61, 46, 0.16), rgba(45, 212, 163, 0.16));
+  --border-strong: light-dark(rgba(11, 61, 46, 0.3), rgba(45, 212, 163, 0.32));
+
+  --status-ok-bg: light-dark(#d1fae5, rgba(45, 212, 163, 0.14));
+  --status-ok-text: light-dark(#065f46, #6ef0c8);
+  --status-ok-border: light-dark(rgba(6, 95, 70, 0.32), rgba(45, 212, 163, 0.36));
+
+  --status-warn-bg: light-dark(#fef3c7, rgba(245, 158, 11, 0.15));
+  --status-warn-text: light-dark(#78350f, #fde68a);
+  --status-warn-border: light-dark(#d97706, rgba(251, 191, 36, 0.45));
+
+  --status-err-bg: light-dark(#fee2e2, rgba(239, 68, 68, 0.16));
+  --status-err-text: light-dark(#991b1b, #fecaca);
+  --status-err-border: light-dark(#dc2626, rgba(248, 113, 113, 0.44));
+
+  --shadow-card: light-dark(
+    0 1px 2px rgba(4, 20, 15, 0.06),
+    0 8px 24px -12px rgba(0, 0, 0, 0.65)
+  );
+  --shadow-modal: light-dark(
+    0 20px 50px -12px rgba(4, 20, 15, 0.25),
+    0 24px 60px -12px rgba(0, 0, 0, 0.8)
+  );
+
+  --horizon-gradient: light-dark(
+    linear-gradient(180deg var(--in-oklab), rgba(11, 61, 46, 0.07) 0%, rgba(230, 255, 247, 0) 100%),
+    linear-gradient(180deg var(--in-oklab), rgba(11, 61, 46, 0.58) 0%, rgba(4, 20, 15, 0) 100%)
+  );
+
+  --scrollbar-track: light-dark(#d2f4e8, #051711);
+  --scrollbar-thumb: light-dark(#52947f, #185c47);
+
+  accent-color: var(--accent-primary);
+  caret-color: var(--accent-text);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: none !important;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+.font-mono-tabular {
+  font-family:
+    ui-monospace,
+    "Cascadia Code",
+    "JetBrains Mono",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Folder-tabbed architectural card header ("Folder paper 26" restraint) */
+.folder-tab-header {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-top: 1px solid var(--border-hairline);
+  border-left: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background: linear-gradient(180deg, var(--bg-tab) 0%, var(--bg-surface) 100%);
+  margin-bottom: -1px;
+  z-index: 2;
+}
+
+.folder-card-body {
+  position: relative;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0 12px 12px 12px;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Native <dialog> modal styling, top-layer animation & scroll containment */
+dialog:modal {
+  margin: auto;
+  max-width: min(540px, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-modal);
+  padding: 0;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.99);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 100ms;
+  }
+}
+
+dialog.dialog-wide:modal {
+  max-width: min(880px, calc(100vw - 2rem));
+}
+
+dialog:modal[open]:where(:not([data-closing])) {
+  opacity: 1;
+  transition-duration: 240ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 100ms;
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(4, 20, 15, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 100ms;
+  }
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(4, 20, 15, 0.68);
+  backdrop-filter: blur(3px);
+  transition-duration: 240ms;
+
+  @starting-style {
+    background-color: rgba(4, 20, 15, 0);
+    backdrop-filter: blur(0px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 100ms;
+  }
+}
+
+/* Responsive accessible data table container */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--bg-surface-subtle);
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table-wrapper tbody tr:last-child td,
+.table-wrapper tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.table-wrapper tbody tr:hover {
+  background-color: var(--accent-soft-bg);
+}
+
+/* Atmospheric Mint Horizon dot-matrix background for diagrams & topology strips */
+.bg-horizon-grid {
+  background-image: radial-gradient(
+    circle,
+    var(--border-hairline) 1px,
+    transparent 1.1px
+  );
+  background-size: 18px 18px;
+}
+
+/* Tactile button press feedback (stays active under reduced motion, no travel) */
+.btn-press {
+  transition-property: transform, background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.btn-press:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* Interactive card hover lift */
+.card-interactive {
+  transition-property: transform, border-color, background-color;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-soft-border) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive:hover {
+    border-color: var(--accent-soft-border) !important;
+  }
+}
+
+/* Section entrance transition */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes view-enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.view-enter {
+  animation: view-enter-fade 120ms ease-out both;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: view-enter 220ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+/* Mint Horizon shimmer skeleton */
+@keyframes mh-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: var(--accent-soft-bg);
+
+  @media (prefers-reduced-motion: no-preference) {
+    background-image: linear-gradient(
+      110deg var(--in-oklab),
+      var(--accent-soft-bg) 25%,
+      var(--bg-tab) 45%,
+      var(--accent-soft-bg) 65%
+    );
+    background-size: 200% 100%;
+    animation: mh-shimmer 1.8s linear infinite;
+  }
+}
+
+/* Optical / network link flow animation */
+@keyframes flow-dash-move {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-dash {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flow-dash-move 1.6s linear infinite;
+  }
+}
+
+.flow-dash-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flow-dash-move 2.6s linear infinite;
+  }
+}
+
+.flow-paused {
+  animation-play-state: paused !important;
+}
+
+/* Subtle live telemetry halo (0.4Hz, well under WCAG 3Hz threshold) */
+@keyframes live-ring-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.live-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: live-ring-pulse 2.4s ease-out infinite;
+  }
+}
+
+/* Gauge arc & needle transitions */
+.gauge-arc {
+  transition-property: stroke-dashoffset, stroke;
+  transition-duration: 450ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gauge-needle {
+  transition-property: transform;
+  transition-duration: 450ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Forced colors (Windows High Contrast) safety */
+@media (forced-colors: active) {
+  .folder-tab-header,
+  .folder-card-body,
+  .table-wrapper,
+  dialog:modal {
+    border: 1px solid CanvasText;
+  }
+}

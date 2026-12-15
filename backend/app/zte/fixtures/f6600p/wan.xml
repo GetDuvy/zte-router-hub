@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ajax_response_xml_root>
+  <IF_ERRORPARAM>SUCC</IF_ERRORPARAM>
+  <IF_ERRORTYPE>SUCC</IF_ERRORTYPE>
+  <IF_ERRORSTR>SUCC</IF_ERRORSTR>
+  <IF_ERRORID>0</IF_ERRORID>
+  <OBJ_WAN_INTERNET_ID>
+    <Instance>
+      <ParaName>ConnectionType</ParaName>
+      <ParaValue>PPPoE</ParaValue>
+      <ParaName>ExternalIPAddress</ParaName>
+      <ParaValue>198.51.100.42</ParaValue>
+      <ParaName>DefaultGateway</ParaName>
+      <ParaValue>198.51.100.1</ParaValue>
+      <ParaName>VlanId</ParaName>
+      <ParaValue>100</ParaValue>
+      <ParaName>DnsServers</ParaName>
+      <ParaValue>198.51.100.2,1.1.1.1</ParaValue>
+      <ParaName>Tr069Enable</ParaName>
+      <ParaValue>1</ParaValue>
+    </Instance>
+  </OBJ_WAN_INTERNET_ID>
+</ajax_response_xml_root>
